@@ -156,14 +156,19 @@ async function init() {
         composer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    let lastTime = performance.now();
     // --- ANIMATION LOOP ---
     function animate() {
         requestAnimationFrame(animate);
 
         // Update Modules
         const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        const now = performance.now();
+        const delta = (now - lastTime) / 1000; // convert ms to seconds
+        lastTime = now;
+
         if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
-            updatePlayer(camera);
+            updatePlayer(camera, delta);
         }
         updateTrail(player);
         checkExperienceProximity(player);
